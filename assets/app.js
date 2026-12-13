@@ -104,6 +104,7 @@
       const toggle = () => {
         const yes = rsvp.elements.presence.value === 'oui';
         $('#rsvp-details').hidden = !yes;
+        $$('[name=brunch]', rsvp).forEach(i => { i.required = yes; }); // pas exigé si absent
       };
       rsvp.addEventListener('change', toggle);
       toggle();
@@ -118,12 +119,14 @@
         const btn = $('button[type=submit]', rsvp);
         btn.disabled = true;
         status.textContent = 'Envoi en cours…';
+        const data = new URLSearchParams(new FormData(rsvp));
+        if (data.get('presence') === 'non') data.delete('brunch');
         try {
-          await fetch(cfg.rsvp, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(rsvp)) });
+          await fetch(cfg.rsvp, { method: 'POST', mode: 'no-cors', body: data });
           rsvp.hidden = true;
           const yes = rsvp.elements.presence.value === 'oui';
           $('#rsvp-thanks').textContent = yes
-            ? 'Grazie mille ! Nous avons hâte de fêter ça avec vous.'
+            ? 'Merci beaucoup ! Nous avons hâte de fêter ça avec vous.'
             : 'Merci de nous avoir répondu. Vous nous manquerez.';
           $('#rsvp-thanks').hidden = false;
         } catch (err) {

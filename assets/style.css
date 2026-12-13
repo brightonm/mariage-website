@@ -162,6 +162,7 @@ body[data-page="repondre"] .d-tomatoes { display: block; right: 26vw; bottom: 9v
 .row .btn { margin-top: 12px; }
 .swatches { display: flex; gap: 8px; margin: 12px 0 8px; }
 .swatches i { width: 30px; height: 30px; border-radius: 50%; display: block; border: 1px solid var(--plum); }
+.fund .meta { margin-top: 6px; }
 .fund { background: var(--plum); color: var(--cream); padding: 28px var(--m); margin: 56px calc(-1 * var(--m)) 0; border: 0; }
 .fund h3, .fund .big { color: var(--cream); }
 .fund .btn:hover { background: var(--sun); color: var(--plum); }
@@ -219,7 +220,6 @@ button:disabled { opacity: .6; cursor: wait; }
 
   /* accueil : photo plein écran, texte en haut sur le mur, bouton en bas (voiles légers) */
   body[data-page="accueil"] .bg { object-position: 50% 50%; }
-  .hero .script { display: none; }
   .hero.active { justify-content: flex-start; padding: 104px 16px 26px;
     background: linear-gradient(180deg, rgba(30, 10, 22, .5) 0%, rgba(30, 10, 22, 0) 38%, rgba(30, 10, 22, 0) 72%, rgba(30, 10, 22, .5) 100%); }
   .names { font-size: clamp(2.6rem, 13vw, 4rem); }
