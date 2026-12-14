@@ -155,6 +155,7 @@ body[data-page="repondre"] .d-tomatoes { display: block; right: 26vw; bottom: 9v
 .row { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 16px var(--m); padding: 22px 0; border-top: 1px solid var(--plum); }
 .row h3 { font-size: .9rem; line-height: 1.4; color: var(--plum); }
 .row p + p { margin-top: 8px; }
+.row .note { font-size: .78rem; opacity: .8; }
 .row .meta { font-size: .72rem; opacity: .7; display: block; }
 .row time { font-family: var(--caps); font-style: normal; font-size: clamp(1.7rem, 4vw, 2.7rem); line-height: 1; color: var(--plum); }
 .row .big { font-family: var(--caps); font-style: normal; font-size: clamp(1.4rem, 3.2vw, 2.1rem); line-height: 1.15; color: var(--plum); }
